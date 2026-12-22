@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinetic — Every shipment, one clear view.</title>
+  <meta name="description" content="Road, air and sea freight with live port-to-door tracking and one named point of contact.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234F46E5'/%3E%3Cpath d='M9 22V10h3.5v4.8L17.2 10h4.3l-5.6 5.6L21.8 22h-4.4l-4.2-4.6L12.5 18v4H9z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            indigoBrand: '#4F46E5',
+            indigoHover: '#4338CA',
+            cyanBrand: '#06B6D4',
+            ink: '#0F172A',
+            muted: '#5c616e',
+            hairline: '#e2e3e5',
+            tint: '#eae9fc',
+            surface: '#ffffff',
+            canvas: '#f8fafc'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0F172A;
+      --muted: #5c616e;
+      --line: #e2e3e5;
+      --acc: #4F46E5;
+      --acc2: #06B6D4;
+      --tint: #eae9fc;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .glass-header {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .nav-link.active {
+      color: var(--acc);
+      background: var(--tint);
+    }
+
+    .card-elevated {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-elevated:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -18px rgba(79, 70, 229, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+      border-color: #c7d2fe;
+    }
+
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-ink antialiased selection:bg-tint selection:text-indigoBrand">
+
+  <!-- Announcement Bar -->
+  <div class="bg-ink text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium">
+    <span class="inline-flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-cyanBrand inline-block" aria-hidden="true"></span>
+      New: live port-to-door tracking on every shipment
+    </span>
+  </div>
+
+  <!-- Sticky Glassmorphism Header -->
+  <header class="sticky top-0 z-40 glass-header border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#home" class="inline-flex items-center gap-2.5 font-extrabold text-xl tracking-tight text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-indigoBrand rounded-lg">
+        <span class="w-9 h-9 rounded-[10px] bg-indigoBrand text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 19V5h3.5v5.8L14.2 5H19l-6.4 6.6L19.2 19h-4.7l-4.5-5.2L8.5 15v4H5z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Kinetic</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+        <a href="#services" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-muted hover:text-ink transition-colors">Services</a>
+        <a href="#tracking" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-muted hover:text-ink transition-colors">Tracking</a>
+        <a href="#about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-muted hover:text-ink transition-colors">About</a>
+        <a href="#contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-muted hover:text-ink transition-colors">Contact</a>
+      </nav>
+
+      <!-- CTA & Mobile Toggle -->
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-indigoBrand hover:bg-indigoHover text-white text-sm font-semibold shadow-sm transition-colors">
+          Get a quote
+        </a>
+        <button id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2.5 rounded-xl border border-hairline bg-white text-ink hover:bg-slate-50 transition-colors">
+          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-white px-4 py-4 space-y-2 shadow-lg">
+      <a href="#services" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-tint hover:text-indigoBrand">Services</a>
+      <a href="#tracking" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-tint hover:text-indigoBrand">Tracking</a>
+      <a href="#about" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-tint hover:text-indigoBrand">About</a>
+      <a href="#contact" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-tint hover:text-indigoBrand">Contact</a>
+      <a href="#contact" class="block text-center mt-2 px-4 py-3 rounded-xl bg-indigoBrand text-white text-sm font-semibold">Get a quote</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-white via-canvas to-canvas border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Hero Left -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tint text-indigoBrand text-xs sm:text-sm font-bold tracking-wide">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigoBrand"></span>
+            Freight and logistics
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.08] text-ink">
+            Every shipment, one clear view.
+          </h1>
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+            Road, air, and sea freight managed under one roof. Track every pallet from pickup to proof of delivery with a single named specialist on your side.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a href="#contact" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-indigoBrand hover:bg-indigoHover text-white font-semibold text-sm sm:text-base shadow-md transition-colors">
+              Get a quote
+            </a>
+            <a href="#tracking" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-ink border border-hairline font-semibold text-sm sm:text-base shadow-sm transition-colors">
+              Track a shipment
+            </a>
+          </div>
+          <!-- Ticks -->
+          <ul class="pt-4 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-medium text-muted">
+            <li class="inline-flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyanBrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Live tracking
+            </li>
+            <li class="inline-flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyanBrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              One named contact
+            </li>
+            <li class="inline-flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyanBrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Clear pricing
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hero Right: Elevated Shipment Tracking Preview Panel -->
+        <div class="lg:col-span-5">
+          <div class="card-elevated rounded-3xl p-6 sm:p-7 bg-white">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-muted">Shipment Tracking</p>
+                <p class="text-lg font-extrabold text-ink mt-0.5">KN-48213</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                On time
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between text-sm py-4 border-b border-hairline">
+              <div>
+                <p class="text-xs text-muted">Origin</p>
+                <p class="font-bold text-ink">Rotterdam, NL</p>
+              </div>
+              <svg class="w-5 h-5 text-cyanBrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <div class="text-right">
+                <p class="text-xs text-muted">Destination</p>
+                <p class="font-bold text-ink">Munich, DE</p>
+              </div>
+            </div>
+
+            <!-- 5-Step Timeline -->
+            <ol class="mt-5 space-y-4">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-indigoBrand text-white flex items-center justify-center shrink-0">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                <div class="flex-1 flex justify-between text-sm">
+                  <span class="font-semibold text-ink">Picked up</span>
+                  <span class="text-muted text-xs">Mon, 08:15</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-indigoBrand text-white flex items-center justify-center shrink-0">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                <div class="flex-1 flex justify-between text-sm">
+                  <span class="font-semibold text-ink">Departed hub</span>
+                  <span class="text-muted text-xs">Mon, 16:40</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-cyanBrand/15 border-2 border-cyanBrand flex items-center justify-center shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-cyanBrand"></span>
+                </span>
+                <div class="flex-1 flex justify-between text-sm">
+                  <span class="font-bold text-indigoBrand">In transit</span>
+                  <span class="text-indigoBrand text-xs font-semibold">Live</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 rounded-full border-2 border-hairline bg-white shrink-0"></span>
+                <div class="flex-1 flex justify-between text-sm">
+                  <span class="font-medium text-muted">Out for delivery</span>
+                  <span class="text-muted text-xs">Est. Wed</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 rounded-full border-2 border-hairline bg-white shrink-0"></span>
+                <div class="flex-1 flex justify-between text-sm">
+                  <span class="font-medium text-muted">Delivered</span>
+                  <span class="text-muted text-xs">Pending</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-indigoBrand mb-2">Services</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Freight solutions built around your schedule.</h2>
+        <p class="mt-3 text-muted text-base">Select any service below to pre-fill your quote request with our dispatch team.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1. Road freight -->
+        <article class="card-elevated rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-tint text-indigoBrand flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-ink">Road freight</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Full-truckload and groupage lanes across regional corridors with scheduled pickups and GPS updates.</p>
+          </div>
+          <button type="button" data-quote-service="Road freight" class="quote-trigger mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-indigoBrand hover:text-indigoHover">
+            Request quote <span aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <!-- 2. Air and sea -->
+        <article class="card-elevated rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-tint text-indigoBrand flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M12 10V4a1 1 0 0 0-1-1H8"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-ink">Air and sea</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Priority air cargo and FCL/LCL ocean containers with customs clearance handled before arrival.</p>
+          </div>
+          <button type="button" data-quote-service="Air and sea" class="quote-trigger mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-indigoBrand hover:text-indigoHover">
+            Request quote <span aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <!-- 3. Warehousing -->
+        <article class="card-elevated rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-tint text-indigoBrand flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-8h6v8"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-ink">Warehousing</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Pallet storage, cross-docking, and pick-and-pack fulfillment inside climate-monitored hubs.</p>
+          </div>
+          <button type="button" data-quote-service="Warehousing" class="quote-trigger mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-indigoBrand hover:text-indigoHover">
+            Request quote <span aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <!-- 4. Last-mile delivery -->
+        <article class="card-elevated rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-tint text-indigoBrand flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z"/><circle cx="12" cy="11" r="2.5"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-ink">Last-mile delivery</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Timed door-to-door drops with digital photo proof of delivery and instant recipient alerts.</p>
+          </div>
+          <button type="button" data-quote-service="Last-mile delivery" class="quote-trigger mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-indigoBrand hover:text-indigoHover">
+            Request quote <span aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <!-- 5. Parcel shipping -->
+        <article class="card-elevated rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-tint text-indigoBrand flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-ink">Parcel shipping</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Fast B2B and e-commerce parcel dispatch with automated labels and consolidated billing.</p>
+          </div>
+          <button type="button" data-quote-service="Parcel shipping" class="quote-trigger mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-indigoBrand hover:text-indigoHover">
+            Request quote <span aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <!-- 6. Cargo insurance -->
+        <article class="card-elevated rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-tint text-indigoBrand flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-ink">Cargo insurance</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">All-risk protection from pickup to sign-off with straightforward documentation and fast claims.</p>
+          </div>
+          <button type="button" data-quote-service="Cargo insurance" class="quote-trigger mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-indigoBrand hover:text-indigoHover">
+            Request quote <span aria-hidden="true">→</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Tracking Section -->
+    <section id="tracking" class="bg-white border-y border-hairline py-16 sm:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-indigoBrand mb-2">Live Tracker</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Track a shipment</h2>
+          <p class="mt-3 text-muted">Enter your Kinetic tracking number to see real-time route milestones.</p>
+        </div>
+
+        <form id="tracker-form" class="flex flex-col sm:flex-row gap-3">
+          <label for="trk" class="sr-only">Tracking number</label>
+          <input id="trk" name="trk" type="text" placeholder="Enter tracking ID (e.g. KN-48213)" class="flex-1 px-4 py-3.5 rounded-xl border border-hairline bg-canvas text-ink font-medium focus:outline-none focus:ring-2 focus:ring-indigoBrand focus:border-indigoBrand">
+          <button type="submit" class="px-6 py-3.5 rounded-xl bg-indigoBrand hover:bg-indigoHover text-white font-semibold shadow-sm transition-colors">
+            Track
+          </button>
+        </form>
+
+        <!-- Demo Chip Buttons -->
+        <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
+          <span class="text-muted font-medium">Try demo ID:</span>
+          <button type="button" data-demo-id="KN-48213" class="demo-chip px-3 py-1 rounded-full bg-tint text-indigoBrand font-bold hover:bg-indigoBrand hover:text-white transition-colors">KN-48213</button>
+          <button type="button" data-demo-id="KN-77310" class="demo-chip px-3 py-1 rounded-full bg-tint text-indigoBrand font-bold hover:bg-indigoBrand hover:text-white transition-colors">KN-77310</button>
+        </div>
+
+        <!-- Tracker Output -->
+        <div id="tracker-out" aria-live="polite" class="mt-8"></div>
+      </div>
+    </section>
+
+    <!-- JSON Tracker Data -->
+    <script id="tracker-data" type="application/json">
+    {
+      "KN-48213": {
+        "id": "KN-48213",
+        "status": "On time",
+        "badge": "emerald",
+        "mode": "Road freight",
+        "from": "Rotterdam, NL",
+        "to": "Munich, DE",
+        "eta": "Wednesday, 14:00 CET",
+        "timeline": [
+          { "label": "Picked up", "location": "Rotterdam Port Warehouse", "time": "Mon, 08:15", "state": "done" },
+          { "label": "Departed hub", "location": "Venlo Cross-Dock", "time": "Mon, 16:40", "state": "done" },
+          { "label": "In transit", "location": "A3 Corridor near Frankfurt", "time": "Tue, 11:20 (Live)", "state": "current" },
+          { "label": "Out for delivery", "location": "Munich South Hub", "time": "Est. Wed, 09:00", "state": "pending" },
+          { "label": "Delivered", "location": "Receiver dock B4", "time": "Est. Wed, 14:00", "state": "pending" }
+        ]
+      },
+      "KN-77310": {
+        "id": "KN-77310",
+        "status": "Customs cleared",
+        "badge": "cyan",
+        "mode": "Air and sea",
+        "from": "Singapore, SG",
+        "to": "Hamburg, DE",
+        "eta": "Friday, 10:30 CET",
+        "timeline": [
+          { "label": "Picked up", "location": "Jurong Logistics Park", "time": "Thu, 14:00", "state": "done" },
+          { "label": "Departed hub", "location": "Port of Singapore", "time": "Fri, 06:30", "state": "done" },
+          { "label": "Customs cleared", "location": "Hamburg Container Terminal", "time": "Wed, 09:10 (Live)", "state": "current" },
+          { "label": "Out for delivery", "location": "Northern Freight Line", "time": "Est. Fri, 07:00", "state": "pending" },
+          { "label": "Delivered", "location": "Industrial Park Gate 2", "time": "Est. Fri, 10:30", "state": "pending" }
+        ]
+      }
+    }
+    </script>
+
+    <!-- Process Section (4 numbered steps) -->
+    <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-indigoBrand mb-2">How it works</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Four steps from quote to sign-off.</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="card-elevated rounded-2xl p-6">
+          <span class="inline-flex w-9 h-9 rounded-full bg-indigoBrand text-white font-extrabold text-sm items-center justify-center">01</span>
+          <h3 class="mt-4 text-lg font-bold text-ink">Request a quote</h3>
+          <p class="mt-2 text-sm text-muted">Share your lane, pallet count, and target window for an itemized rate.</p>
+        </div>
+        <div class="card-elevated rounded-2xl p-6">
+          <span class="inline-flex w-9 h-9 rounded-full bg-indigoBrand text-white font-extrabold text-sm items-center justify-center">02</span>
+          <h3 class="mt-4 text-lg font-bold text-ink">We plan the route</h3>
+          <p class="mt-2 text-sm text-muted">Your named contact confirms carrier capacity, customs docs, and pickup time.</p>
+        </div>
+        <div class="card-elevated rounded-2xl p-6">
+          <span class="inline-flex w-9 h-9 rounded-full bg-indigoBrand text-white font-extrabold text-sm items-center justify-center">03</span>
+          <h3 class="mt-4 text-lg font-bold text-ink">Pickup and transit</h3>
+          <p class="mt-2 text-sm text-muted">Follow live checkpoints from dock scan through every hub transfer.</p>
+        </div>
+        <div class="card-elevated rounded-2xl p-6">
+          <span class="inline-flex w-9 h-9 rounded-full bg-cyanBrand text-ink font-extrabold text-sm items-center justify-center">04</span>
+          <h3 class="mt-4 text-lg font-bold text-ink">Delivery and proof</h3>
+          <p class="mt-2 text-sm text-muted">Signed proof of delivery and clean invoicing land automatically in your inbox.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warehousing, Coverage & Fleet Split/Grid Sections -->
+    <section class="bg-white border-y border-hairline py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+        <!-- Warehousing & Industries -->
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-indigoBrand mb-2">Warehousing &amp; Industries</p>
+            <h2 class="text-3xl font-extrabold tracking-tight text-ink">Flexible storage connected to every lane.</h2>
+            <p class="mt-3 text-muted leading-relaxed">We store, palletize, and cross-dock goods for manufacturing, retail, healthcare, and cold-chain shippers.</p>
+            <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-sm font-semibold text-ink">
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-cyanBrand"></span>Industrial &amp; automotive</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-cyanBrand"></span>Retail &amp; e-commerce</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-cyanBrand"></span>Medical &amp; lab supplies</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-cyanBrand"></span>Consumer electronics</li>
+            </ul>
+          </div>
+          <div class="rounded-3xl border border-hairline bg-canvas p-6">
+            <svg viewBox="0 0 420 220" class="w-full h-auto" role="img" aria-label="Warehouse illustration">
+              <rect x="20" y="70" width="380" height="130" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <path d="M12 76L210 18l198 58" fill="#eae9fc" stroke="#4F46E5" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="55" y="110" width="70" height="90" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+              <rect x="145" y="110" width="70" height="90" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+              <rect x="245" y="115" width="44" height="32" rx="4" fill="#06B6D4" fill-opacity="0.22" stroke="#06B6D4" stroke-width="2"/>
+              <rect x="297" y="115" width="44" height="32" rx="4" fill="#4F46E5" fill-opacity="0.15" stroke="#4F46E5" stroke-width="2"/>
+              <rect x="245" y="155" width="96" height="45" rx="6" fill="#e0e7ff" stroke="#4F46E5" stroke-width="2"/>
+              <circle cx="380" cy="40" r="10" fill="#06B6D4"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Coverage Stats & Fleet -->
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="card-elevated rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-indigoBrand">Network Coverage</p>
+              <h3 class="mt-2 text-2xl font-extrabold text-ink">Connected hubs, single visibility.</h3>
+              <div class="mt-6 grid grid-cols-3 gap-4 border-y border-hairline py-4 text-center">
+                <div>
+                  <p class="text-2xl font-extrabold text-indigoBrand">24/7</p>
+                  <p class="text-xs text-muted font-medium">Monitoring</p>
+                </div>
+                <div>
+                  <p class="text-xl sm:text-2xl font-extrabold text-ink">Door to door</p>
+                  <p class="text-xs text-muted font-medium">Coverage</p>
+                </div>
+                <div>
+                  <p class="text-2xl font-extrabold text-cyanBrand">1 contact</p>
+                  <p class="text-xs text-muted font-medium">Dedicated</p>
+                </div>
+              </div>
+            </div>
+            <svg viewBox="0 0 380 140" class="w-full h-auto mt-6" role="img" aria-label="Network hub map">
+              <rect width="380" height="140" rx="14" fill="#f8fafc" stroke="#e2e3e5"/>
+              <path d="M40 95 Q130 25 190 65 T340 45" fill="none" stroke="#4F46E5" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <path d="M60 40 Q190 120 320 95" fill="none" stroke="#06B6D4" stroke-width="2"/>
+              <circle cx="40" cy="95" r="7" fill="#4F46E5"/>
+              <circle cx="190" cy="65" r="9" fill="#06B6D4"/>
+              <circle cx="340" cy="45" r="7" fill="#4F46E5"/>
+              <circle cx="60" cy="40" r="5" fill="#0F172A"/>
+              <circle cx="320" cy="95" r="5" fill="#0F172A"/>
+            </svg>
+          </div>
+
+          <div class="card-elevated rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-indigoBrand">Modern Fleet</p>
+              <h3 class="mt-2 text-2xl font-extrabold text-ink">GPS-equipped trucks ready daily.</h3>
+              <p class="mt-3 text-sm text-muted leading-relaxed">Low-emission regional vans, curtain-siders, and temperature-controlled trailers maintained to strict safety checks.</p>
+            </div>
+            <svg viewBox="0 0 380 140" class="w-full h-auto mt-6" role="img" aria-label="Delivery trucks illustration">
+              <rect width="380" height="140" rx="14" fill="#f8fafc" stroke="#e2e3e5"/>
+              <rect x="42" y="45" width="140" height="60" rx="8" fill="#4F46E5"/>
+              <path d="M182 62h38l22 22v21h-60V62z" fill="#06B6D4"/>
+              <circle cx="80" cy="108" r="13" fill="#0F172A"/>
+              <circle cx="212" cy="108" r="13" fill="#0F172A"/>
+              <rect x="275" y="65" width="60" height="40" rx="6" fill="#eae9fc" stroke="#4F46E5" stroke-width="2"/>
+              <rect x="335" y="75" width="22" height="30" rx="4" fill="#94a3b8"/>
+              <circle cx="292" cy="108" r="9" fill="#0F172A"/>
+              <circle cx="342" cy="108" r="9" fill="#0F172A"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-indigoBrand mb-2">Team</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Real people behind every route.</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="card-elevated rounded-2xl p-6 text-center">
+          <svg class="w-20 h-20 mx-auto mb-4" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="38" fill="#eae9fc"/>
+            <circle cx="40" cy="31" r="13" fill="#4F46E5"/>
+            <path d="M18 66c3-14 41-14 44 0" fill="#4F46E5"/>
+          </svg>
+          <h3 class="font-bold text-ink text-lg">Maya Torres</h3>
+          <span class="mt-1 inline-block px-3 py-1 rounded-full bg-tint text-indigoBrand text-xs font-bold">Operations Lead</span>
+        </article>
+        <article class="card-elevated rounded-2xl p-6 text-center">
+          <svg class="w-20 h-20 mx-auto mb-4" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="38" fill="#ecfeff"/>
+            <circle cx="40" cy="31" r="13" fill="#06B6D4"/>
+            <path d="M18 66c3-14 41-14 44 0" fill="#06B6D4"/>
+          </svg>
+          <h3 class="font-bold text-ink text-lg">Jonas Albrecht</h3>
+          <span class="mt-1 inline-block px-3 py-1 rounded-full bg-cyan-50 text-cyan-800 text-xs font-bold">Road &amp; Fleet</span>
+        </article>
+        <article class="card-elevated rounded-2xl p-6 text-center">
+          <svg class="w-20 h-20 mx-auto mb-4" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="38" fill="#f1f5f9"/>
+            <circle cx="40" cy="31" r="13" fill="#0F172A"/>
+            <path d="M18 66c3-14 41-14 44 0" fill="#0F172A"/>
+          </svg>
+          <h3 class="font-bold text-ink text-lg">Priya Raman</h3>
+          <span class="mt-1 inline-block px-3 py-1 rounded-full bg-slate-100 text-ink text-xs font-bold">Air &amp; Sea Customs</span>
+        </article>
+        <article class="card-elevated rounded-2xl p-6 text-center">
+          <svg class="w-20 h-20 mx-auto mb-4" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="38" fill="#eae9fc"/>
+            <circle cx="40" cy="31" r="13" fill="#4338CA"/>
+            <path d="M18 66c3-14 41-14 44 0" fill="#4338CA"/>
+          </svg>
+          <h3 class="font-bold text-ink text-lg">Leo Hartmann</h3>
+          <span class="mt-1 inline-block px-3 py-1 rounded-full bg-tint text-indigoBrand text-xs font-bold">Client Dispatch</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-white border-y border-hairline py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs font-bold uppercase tracking-widest text-indigoBrand mb-2">About Kinetic</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Logistics without the guesswork.</h2>
+          <p class="mt-3 text-muted leading-relaxed">We built Kinetic so shippers spend less time chasing carrier updates and more time serving their customers.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="rounded-2xl border border-hairline bg-canvas p-6">
+            <h3 class="text-lg font-bold text-ink">On time</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Proactive route monitoring catches delays before they hit your dock schedule.</p>
+          </div>
+          <div class="rounded-2xl border border-hairline bg-canvas p-6">
+            <h3 class="text-lg font-bold text-ink">A real person</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">One named contact owns your shipment from booking through signed delivery.</p>
+          </div>
+          <div class="rounded-2xl border border-hairline bg-canvas p-6">
+            <h3 class="text-lg font-bold text-ink">Honest pricing</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Upfront, itemized quotes with zero surprise accessorials on your final invoice.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights Section -->
+    <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-indigoBrand mb-2">Insights</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Practical guides for your supply chain.</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="card-elevated rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-bold text-cyanBrand uppercase tracking-wider">Guide</p>
+            <h3 class="mt-2 text-lg font-bold text-ink">How to prepare a pallet for shipping</h3>
+            <p class="mt-2 text-sm text-muted">Simple stacking, wrapping, and labeling steps that prevent transit damage.</p>
+          </div>
+          <button type="button" data-article="pallet" class="article-open mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-indigoBrand hover:text-indigoHover">Read article →</button>
+        </article>
+        <article class="card-elevated rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-bold text-cyanBrand uppercase tracking-wider">Strategy</p>
+            <h3 class="mt-2 text-lg font-bold text-ink">Choosing between air and sea freight</h3>
+            <p class="mt-2 text-sm text-muted">How to balance urgency, landed cost, and inventory buffers on every lane.</p>
+          </div>
+          <button type="button" data-article="air-sea" class="article-open mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-indigoBrand hover:text-indigoHover">Read article →</button>
+        </article>
+        <article class="card-elevated rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-bold text-cyanBrand uppercase tracking-wider">Product</p>
+            <h3 class="mt-2 text-lg font-bold text-ink">Live tracking now covers every shipment</h3>
+            <p class="mt-2 text-sm text-muted">See how automated port-to-door checkpoints keep your team aligned.</p>
+          </div>
+          <button type="button" data-article="live-tracking" class="article-open mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-indigoBrand hover:text-indigoHover">Read article →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="bg-white border-y border-hairline py-16 sm:py-24">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="text-xs font-bold uppercase tracking-widest text-indigoBrand mb-2">FAQ</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Common questions</h2>
+        </div>
+        <div class="space-y-3">
+          <details class="group rounded-2xl border border-hairline bg-canvas p-5 open:bg-white open:shadow-sm transition-all">
+            <summary class="flex items-center justify-between font-bold text-ink cursor-pointer">
+              How fast can I get a freight quote?
+              <svg class="faq-chevron w-5 h-5 text-muted transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-muted leading-relaxed">Most road, air, and sea quotes are returned within two business hours with itemized lane pricing.</p>
+          </details>
+          <details class="group rounded-2xl border border-hairline bg-canvas p-5 open:bg-white open:shadow-sm transition-all">
+            <summary class="flex items-center justify-between font-bold text-ink cursor-pointer">
+              Does every shipment include live tracking?
+              <svg class="faq-chevron w-5 h-5 text-muted transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-muted leading-relaxed">Yes. Every booking receives a Kinetic tracking ID with live hub and delivery milestones.</p>
+          </details>
+          <details class="group rounded-2xl border border-hairline bg-canvas p-5 open:bg-white open:shadow-sm transition-all">
+            <summary class="flex items-center justify-between font-bold text-ink cursor-pointer">
+              Can you handle customs clearance?
+              <svg class="faq-chevron w-5 h-5 text-muted transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-muted leading-relaxed">Our air and sea specialists prepare commercial invoices, HS codes, and import filings ahead of arrival.</p>
+          </details>
+          <details class="group rounded-2xl border border-hairline bg-canvas p-5 open:bg-white open:shadow-sm transition-all">
+            <summary class="flex items-center justify-between font-bold text-ink cursor-pointer">
+              Do you offer short-term pallet warehousing?
+              <svg class="faq-chevron w-5 h-5 text-muted transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-muted leading-relaxed">Yes. We provide flexible week-to-week storage, cross-docking, and pick-and-pack services.</p>
+          </details>
+          <details class="group rounded-2xl border border-hairline bg-canvas p-5 open:bg-white open:shadow-sm transition-all">
+            <summary class="flex items-center justify-between font-bold text-ink cursor-pointer">
+              How do I insure high-value cargo?
+              <svg class="faq-chevron w-5 h-5 text-muted transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-muted leading-relaxed">Simply select Cargo insurance on your quote request and we will attach all-risk coverage to your booking.</p>
+          </details>
+          <details class="group rounded-2xl border border-hairline bg-canvas p-5 open:bg-white open:shadow-sm transition-all">
+            <summary class="flex items-center justify-between font-bold text-ink cursor-pointer">
+              Will I have a dedicated point of contact?
+              <svg class="faq-chevron w-5 h-5 text-muted transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-muted leading-relaxed">Always. You work with one named coordinator who knows your freight profile and receiving hours.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Quote Form Section -->
+    <section id="contact" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 card-elevated rounded-3xl p-6 sm:p-8 bg-white">
+          <p class="text-xs font-bold uppercase tracking-widest text-indigoBrand mb-2">Get a quote</p>
+          <h2 class="text-3xl font-extrabold tracking-tight text-ink">Tell us about your shipment.</h2>
+          <p class="mt-2 text-sm text-muted">Fill in the route details below for a fast, itemized rate.</p>
+
+          <form id="quote-form" class="mt-6 space-y-4" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="q-name" class="block text-sm font-semibold text-ink mb-1">Full name *</label>
+                <input id="q-name" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-hairline bg-canvas focus:outline-none focus:ring-2 focus:ring-indigoBrand">
+              </div>
+              <div>
+                <label for="q-email" class="block text-sm font-semibold text-ink mb-1">Work email *</label>
+                <input id="q-email" type="email" required class="w-full px-4 py-2.5 rounded-xl border border-hairline bg-canvas focus:outline-none focus:ring-2 focus:ring-indigoBrand">
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="q-company" class="block text-sm font-semibold text-ink mb-1">Company</label>
+                <input id="q-company" type="text" class="w-full px-4 py-2.5 rounded-xl border border-hairline bg-canvas focus:outline-none focus:ring-2 focus:ring-indigoBrand">
+              </div>
+              <div>
+                <label for="q-service" class="block text-sm font-semibold text-ink mb-1">Service *</label>
+                <select id="q-service" required class="w-full px-4 py-2.5 rounded-xl border border-hairline bg-canvas focus:outline-none focus:ring-2 focus:ring-indigoBrand">
+                  <option value="Road freight">Road freight</option>
+                  <option value="Air and sea">Air and sea</option>
+                  <option value="Warehousing">Warehousing</option>
+                  <option value="Last-mile delivery">Last-mile delivery</option>
+                  <option value="Parcel shipping">Parcel shipping</option>
+                  <option value="Cargo insurance">Cargo insurance</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="q-from" class="block text-sm font-semibold text-ink mb-1">From *</label>
+                <input id="q-from" type="text" placeholder="City or port" required class="w-full px-4 py-2.5 rounded-xl border border-hairline bg-canvas focus:outline-none focus:ring-2 focus:ring-indigoBrand">
+              </div>
+              <div>
+                <label for="q-to" class="block text-sm font-semibold text-ink mb-1">To *</label>
+                <input id="q-to" type="text" placeholder="City or port" required class="w-full px-4 py-2.5 rounded-xl border border-hairline bg-canvas focus:outline-none focus:ring-2 focus:ring-indigoBrand">
+              </div>
+            </div>
+            <div>
+              <label for="q-details" class="block text-sm font-semibold text-ink mb-1">Cargo details</label>
+              <textarea id="q-details" rows="3" placeholder="Pallet count, weight, dimensions, or target date" class="w-full px-4 py-2.5 rounded-xl border border-hairline bg-canvas focus:outline-none focus:ring-2 focus:ring-indigoBrand"></textarea>
+            </div>
+            <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigoBrand hover:bg-indigoHover text-white font-semibold shadow-sm transition-colors">
+              Request quote
+            </button>
+            <div id="quote-feedback" role="status" aria-live="polite" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+          </form>
+        </div>
+
+        <!-- Office Info & Map -->
+        <aside class="lg:col-span-5 space-y-6">
+          <div class="card-elevated rounded-3xl p-6 sm:p-8 bg-white">
+            <h3 class="text-xl font-extrabold text-ink">Dispatch Office</h3>
+            <dl class="mt-4 space-y-3 text-sm">
+              <div>
+                <dt class="text-muted font-medium">Email</dt>
+                <dd class="font-bold text-indigoBrand"><a href="mailto:hello@kinetic.example">hello@kinetic.example</a></dd>
+              </div>
+              <div>
+                <dt class="text-muted font-medium">Phone</dt>
+                <dd class="font-bold text-ink">+1 (555) 010-2040</dd>
+              </div>
+              <div>
+                <dt class="text-muted font-medium">Address</dt>
+                <dd class="font-bold text-ink">[YOUR ADDRESS], [CITY]</dd>
+              </div>
+            </dl>
+            <svg viewBox="0 0 360 180" class="w-full h-auto mt-6 rounded-2xl border border-hairline" role="img" aria-label="Office location map">
+              <rect width="360" height="180" fill="#f1f5f9"/>
+              <path d="M0 120 L360 60" stroke="#ffffff" stroke-width="10"/>
+              <path d="M110 0 L190 180" stroke="#ffffff" stroke-width="8"/>
+              <path d="M240 0 L280 180" stroke="#e2e8f0" stroke-width="5"/>
+              <circle cx="152" cy="94" r="14" fill="#4F46E5" fill-opacity="0.2"/>
+              <circle cx="152" cy="94" r="7" fill="#4F46E5"/>
+              <rect x="166" y="76" width="96" height="28" rx="8" fill="#0F172A"/>
+              <text x="214" y="94" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Kinetic Hub</text>
+            </svg>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Legal Prose Sections -->
+    <section class="bg-white border-t border-hairline py-14">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="inline-flex rounded-full border border-hairline bg-canvas p-1 mb-8" role="tablist" aria-label="Legal sections">
+          <a href="#privacy" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white text-indigoBrand shadow-sm">Privacy Policy</a>
+          <a href="#terms" class="px-4 py-1.5 rounded-full text-xs font-bold text-muted hover:text-ink">Terms of Service</a>
+        </div>
+        <div class="space-y-10 text-sm text-muted leading-relaxed">
+          <div id="privacy" class="scroll-mt-24">
+            <h2 class="text-xl font-extrabold text-ink mb-2">Privacy Policy</h2>
+            <p>Kinetic collects only the contact and shipment details needed to generate quotes, coordinate carrier pickups, and deliver live tracking updates. We do not sell customer data to third parties.</p>
+          </div>
+          <div id="terms" class="scroll-mt-24">
+            <h2 class="text-xl font-extrabold text-ink mb-2">Terms of Service</h2>
+            <p>All freight bookings are subject to confirmed carrier space, accurate cargo declarations, and standard international carriage conventions. Transit times shown in tracking are estimates unless guaranteed in writing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4-Column Footer -->
+  <footer class="bg-ink text-slate-300 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
+        <div>
+          <a href="#home" class="inline-flex items-center gap-2 font-extrabold text-xl text-white">
+            <span class="w-8 h-8 rounded-lg bg-indigoBrand flex items-center justify-center text-white text-sm">K</span>
+            Kinetic
+          </a>
+          <p class="mt-3 text-sm text-slate-400">Every shipment, one clear view.</p>
+        </div>
+        <div>
+          <h3 class="text-white font-bold text-sm mb-3">Services</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#services" class="hover:text-white">Road freight</a></li>
+            <li><a href="#services" class="hover:text-white">Air and sea</a></li>
+            <li><a href="#services" class="hover:text-white">Warehousing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-white font-bold text-sm mb-3">Company</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#about" class="hover:text-white">About</a></li>
+            <li><a href="#team" class="hover:text-white">Team</a></li>
+            <li><a href="#faq" class="hover:text-white">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-white font-bold text-sm mb-3">Legal</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#privacy" class="hover:text-white">Privacy Policy</a></li>
+            <li><a href="#terms" class="hover:text-white">Terms of Service</a></li>
+            <li><a href="#contact" class="hover:text-white">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="pt-6 text-xs text-slate-400">&copy; <span id="year">2026</span> Kinetic Logistics. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Accessible Article Reader Modal -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-hairline relative">
+      <button id="modal-close" type="button" aria-label="Close article" class="absolute top-5 right-5 p-2 rounded-xl border border-hairline text-muted hover:text-ink hover:bg-canvas">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p id="modal-eyebrow" class="text-xs font-bold uppercase tracking-widest text-cyanBrand">Insight</p>
+      <h3 id="modal-title" class="mt-2 text-2xl font-extrabold text-ink pr-8">Article Title</h3>
+      <p id="modal-body" class="mt-4 text-sm text-muted leading-relaxed"></p>
+      <div class="mt-6 flex justify-end">
+        <button id="modal-done" type="button" class="px-5 py-2.5 rounded-xl bg-indigoBrand hover:bg-indigoHover text-white text-sm font-semibold">Done reading</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dynamic footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile navigation toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }));
+
+    // IntersectionObserver active nav highlighting
+    const navLinks = document.querySelectorAll('header nav .nav-link');
+    const sections = ['services', 'tracking', 'about', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(sec => observer.observe(sec));
+
+    // Service "Request quote" pre-select + smooth scroll
+    document.querySelectorAll('.quote-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const service = btn.getAttribute('data-quote-service');
+        const select = document.getElementById('q-service');
+        if (select && service) select.value = service;
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('q-name').focus({ preventScroll: true }), 450);
+      });
+    });
+
+    // Shipment Tracker
+    const trackerData = JSON.parse(document.getElementById('tracker-data').textContent);
+    const trackerForm = document.getElementById('tracker-form');
+    const trackerInput = document.getElementById('trk');
+    const trackerOut = document.getElementById('tracker-out');
+
+    function renderShipment(rawId) {
+      const id = (rawId || '').trim().toUpperCase();
+      const rec = trackerData[id];
+      if (!rec) {
+        trackerOut.innerHTML = `
+          <div class="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700 font-medium">
+            No shipment found for <strong>${id || 'empty ID'}</strong>. Try demo IDs <strong>KN-48213</strong> or <strong>KN-77310</strong>.
+          </div>`;
+        return;
+      }
+      const badgeClass = rec.badge === 'cyan'
+        ? 'bg-cyan-50 text-cyan-800 border-cyan-200'
+        : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      const stepsHtml = rec.timeline.map(step => {
+        const dot = step.state === 'done'
+          ? '<span class="w-5 h-5 rounded-full bg-indigoBrand text-white flex items-center justify-center shrink-0"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>'
+          : step.state === 'current'
+            ? '<span class="w-5 h-5 rounded-full bg-cyanBrand/20 border-2 border-cyanBrand flex items-center justify-center shrink-0"><span class="w-2 h-2 rounded-full bg-cyanBrand"></span></span>'
+            : '<span class="w-5 h-5 rounded-full border-2 border-hairline bg-white shrink-0"></span>';
+        const titleClass = step.state === 'current' ? 'text-indigoBrand font-bold' : step.state === 'done' ? 'text-ink font-semibold' : 'text-muted font-medium';
+        return `<li class="flex items-start gap-3">${dot}<div class="flex-1 flex flex-wrap justify-between gap-2 text-sm"><div><span class="${titleClass}">${step.label}</span><span class="block text-xs text-muted">${step.location}</span></div><span class="text-xs font-medium text-muted">${step.time}</span></div></li>`;
+      }).join('');
+
+      trackerOut.innerHTML = `
+        <div class="card-elevated rounded-3xl p-6 sm:p-7 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-muted">${rec.mode}</p>
+              <p class="text-xl font-extrabold text-ink">${rec.id}</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-bold ${badgeClass}">${rec.status}</span>
+          </div>
+          <div class="py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-4 text-sm">
+            <div><span class="text-xs text-muted block">Route</span><strong class="text-ink">${rec.from} → ${rec.to}</strong></div>
+            <div class="sm:text-right"><span class="text-xs text-muted block">Estimated arrival</span><strong class="text-indigoBrand">${rec.eta}</strong></div>
+          </div>
+          <ol class="mt-5 space-y-4">${stepsHtml}</ol>
+        </div>`;
+    }
+
+    trackerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      renderShipment(trackerInput.value);
+    });
+    document.querySelectorAll('.demo-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const id = chip.getAttribute('data-demo-id');
+        trackerInput.value = id;
+        renderShipment(id);
+      });
+    });
+
+    // Quote Form Validation & Demo Confirmation
+    const quoteForm = document.getElementById('quote-form');
+    const quoteFeedback = document.getElementById('quote-feedback');
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('q-name').value.trim();
+      const email = document.getElementById('q-email').value.trim();
+      const from = document.getElementById('q-from').value.trim();
+      const to = document.getElementById('q-to').value.trim();
+      const service = document.getElementById('q-service').value;
+
+      if (!name || !email || !email.includes('@') || !from || !to) {
+        quoteFeedback.className = 'rounded-xl p-4 text-sm font-medium bg-red-50 text-red-700 border border-red-200';
+        quoteFeedback.textContent = 'Please complete your name, a valid email, and both origin and destination fields.';
+        return;
+      }
+
+      quoteFeedback.className = 'rounded-xl p-4 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+      quoteFeedback.textContent = `Demo request received for ${service} (${from} → ${to}). Thank you, ${name}! Our dispatch team will reply to ${email}.`;
+      quoteForm.reset();
+    });
+
+    // Accessible Article Reader Modal
+    const articles = {
+      'pallet': {
+        eyebrow: 'Shipping Guide',
+        title: 'How to prepare a pallet for shipping',
+        body: 'Start with an undamaged pallet rated for your cargo weight. Stack heavier cartons on the bottom with interlocking corners, keep all boxes flush with the pallet edge, apply three to five layers of stretch wrap anchored to the base, and place identical shipping labels on at least two adjacent sides.'
+      },
+      'air-sea': {
+        eyebrow: 'Freight Strategy',
+        title: 'Choosing between air and sea freight',
+        body: 'Air freight excels for high-value, urgent, or low-volume stock where speed protects revenue. Sea freight (FCL or LCL) dramatically lowers unit cost on predictable replenishment lanes. Many teams blend both—moving base inventory by ocean and urgent top-ups by air.'
+      },
+      'live-tracking': {
+        eyebrow: 'Product Update',
+        title: 'Live tracking now covers every shipment',
+        body: 'Every Kinetic booking now includes automated port-to-door visibility. Instead of waiting on manual carrier emails, your team gets timestamped pickup, hub departure, customs clearance, and delivery proof updates under one tracking number.'
+      }
+    };
+    const modal = document.getElementById('article-modal');
+    const modalEyebrow = document.getElementById('modal-eyebrow');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.querySelectorAll('.article-open').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const data = articles[btn.getAttribute('data-article')];
+        if (!data) return;
+        modalEyebrow.textContent = data.eyebrow;
+        modalTitle.textContent = data.title;
+        modalBody.textContent = data.body;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('modal-close').focus();
+      });
+    });
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-done').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+  </script>
+</body>
+</html>
